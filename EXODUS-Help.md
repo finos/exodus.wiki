@@ -3,6 +3,8 @@
 
 Normally migrations run asynchronously, in other words the launch immediately returns control to the user.  You can track the progress of your migration using the log SQL (shown later).
 
+**NOTE : You do not need the GUI to run the migration.**  You can develop the metadata using the GUI and then transport the metadata to your target run platform which might be on a managed db (for example AWS).
+
 Sometimes you might want the control to ONLY return once the migration has completed (or crashed).  
 
 For example to run asynchronously:-
