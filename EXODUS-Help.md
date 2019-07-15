@@ -107,15 +107,12 @@ This pattern is very useful if your migration can take a long time (for example 
 
 
 **Step 1:** Set up an early +Process to capture the original schema tables (IMPORTANT NOTE : ONLY THE TABLES DEFINED AS (Table Document) in the exodus tool will be backed up. NOT ALL TABLES in the target schema - if you want ALL tables then they will ALL need to be included into the (Table Document) type tables in the Exodus Tool)
+NOTE : The example below assumes you have an i_external_context_controller (parameter) set to something like BACKUP_EXISTING_TARGET_DATA=TRUE (i.e. i_external_context_controller  => 'BACKUP_EXISTING_TARGET_DATA=TRUE')
 
 ~~~~
 BEGIN
    IF pkg_pre_etl_tools.fn_get_context_value(i_attr => 'BACKUP_EXISTING_TARGET_DATA') = 'TRUE' THEN
-     user_backup_restore_steps.pr_backup_schema(i_schema_name    => '${MCP_TS_OWNER}'
-                                               ,i_context        => '${RUN_CONTEXT}'
-                                               ,i_overwrite_bool => FALSE);
-
-     user_backup_restore_steps.pr_backup_schema(i_schema_name    => '${MCP_RS_OWNER}'
+     user_backup_restore_steps.pr_backup_schema(i_schema_name    => '${TARGET_SCHEMA}'
                                                ,i_context        => '${RUN_CONTEXT}'
                                                ,i_overwrite_bool => FALSE);
 
@@ -141,8 +138,7 @@ BEGIN
       -- Set to cleanup mode (we don't want to fail here and recover after all our hard work.
       pkg_pre_etl_tools.pr_set_context(i_attr  => 'MIG_BACKUP_COMPLETED'
                                       ,i_value => 'C');
-      user_backup_restore_steps.pr_remove_backups(i_schema_name => '${MCP_TS_OWNER}');
-      user_backup_restore_steps.pr_remove_backups(i_schema_name => '${MCP_RS_OWNER}');
+      user_backup_restore_steps.pr_remove_backups(i_schema_name => '${TARGET_SCHEMA}');
       --
       migration_run_framework.pr_log(i_log_type  => migration_run_framework.fn_info
                                     ,i_log_entry => 'BACKUPS OF ORIGINAL TARGET DATA CLEANED UP'
@@ -186,14 +182,13 @@ DECLARE
 BEGIN
    IF l_backup_status = 'Y'
    THEN
-      user_backup_restore_steps.pr_restore_schema(i_schema_name => '${MCP_TS_OWNER}'
+      user_backup_restore_steps.pr_restore_schema(i_schema_name => '${TARGET_SCHEMA}'
                                                  ,i_context     => '${RUN_CONTEXT}');
-      user_backup_restore_steps.pr_restore_schema(i_schema_name => '${MCP_RS_OWNER}'
-                                                 ,i_context     => '${RUN_CONTEXT}');
+
       COMMIT;
       -- If we have successfully restored we can get rid of the backups.
-      user_backup_restore_steps.pr_remove_backups(i_schema_name => '${MCP_TS_OWNER}');
-      user_backup_restore_steps.pr_remove_backups(i_schema_name => '${MCP_RS_OWNER}');
+      user_backup_restore_steps.pr_remove_backups(i_schema_name => '${TARGET_SCHEMA}');
+
       --
       migration_run_framework.pr_log(i_log_type  => migration_run_framework.fn_info
                                     ,i_log_entry => 'ORIGINAL TARGET DATA RESTORED'
@@ -239,7 +234,7 @@ Use the script in <exodus home>\migration\scripts\mapping_reports\mapping_report
 If you need to launch a job from within a run-step use the call :-
 
 ~~~~
-migration_run_framework.pr_start_managed_job(i_job_name => 'RESET_TDTM32_XML_MSG'
+migration_run_framework.pr_start_managed_job(i_job_name => 'MY_MANAGED_JOB'
                                             ,i_job_sql  => 'BEGIN your_code_here END;')
 ~~~~
 
