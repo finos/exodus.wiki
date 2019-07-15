@@ -76,7 +76,10 @@ Sometimes mistakes creep into the functions and lookups used in the migration (n
 ~~~~
 SELECT *
   FROM pre_etl_introspection t
- WHERE t.monitored_step LIKE 'ENTITIES-7%'  /* The monitored step starts with the Migration Group Name : See group_name in select * from PRE_ETL_MIGRATION_GROUPS t */
+ WHERE t.monitored_step LIKE '%Migrate Employees%'  
+     /* The monitored step starts with the Migration Group Name
+        See group_name in select * from PRE_ETL_MIGRATION_GROUPS t 
+     */
  ORDER BY t.monitored_context
 ~~~~
 Look out especially for : execute dynamic select in the MONITORED_ASPECT : you will see minimum, maximum and average times.  This tells you the amount of SQL execution time.
