@@ -1,4 +1,4 @@
-OED or ON ETL DRIVERS are useful to driving your migration and for providing a way to scale your migration by running multiple threads to make maximum use of your processing capabilities.
+OED or ON ETL DRIVERS are useful to drive your migration and for providing a way to scale your migration by running multiple threads to make maximum use of your processing capabilities.
 
 OEDs can be used to acquire computationally expensive values (in the UTILITY_FIELDS so that you can use them in your target JSON and Tables).  One major advantage of using OEDs is that it breaks down large DML into smaller transactions, these can be restarted at the point of failure (sub step) rather than rolling back the whole step and starting again.
 
