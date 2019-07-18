@@ -1,0 +1,36 @@
+![alt text](https://github.com/finos/exodus/blob/master/exodus_logo_small.jpg "Exodus")
+
+Welcome to the Exodus wiki!
+
+## Starting & Stopping
+[Launching a Migration](https://github.com/finos/exodus/wiki/Launching-A-Migration "Launch Example")
+
+[Killing a Migration](https://github.com/finos/exodus/wiki/Killing-a-Migration "Kill Example")
+
+
+## Mapping Reports
+You don't need to use Exodus to run a migration you can "just" use it as a convenient repository to document your migration efforts.  Use the example script below.
+
+[Mapping Reports](https://github.com/finos/exodus/wiki/Mapping-Report "Mapping Reports")
+
+## Managed Exceptions
+If your migration fails when you're not around to deal with it, you can configure steps to be executed in that eventuality.
+
+[Managed Exceptions](https://github.com/finos/exodus/wiki/Managed-Exceptions "Managed Exceptions")
+
+
+## Launching Scheduler Jobs
+Because you are using PL/SQL you can defined and build scheduler jobs, however if you are launching jobs from within a +Process step in Exodus then you should register your jobs with the Exodus framework.  That way Exodus "knows" your jobs were launched and can kill them if an exception occurs or a user initiates a kill.
+
+[Launching Jobs](https://github.com/finos/exodus/wiki/Launching-managed-jobs-from-within-the-run-steps "Launching Jobs")
+
+## Performance Evaluation
+You can inspect what the JSON builder is doing "under the covers", in other words where its spending most of its time. 
+
+[Performance](https://github.com/finos/exodus/wiki/Performance-Evaluation "Performance Evaluation")
+
+## Backup
+You should backup your Exodus metadata regularly, and store the resultant dmp file in a version control system.
+
+[Useful Scripts](https://github.com/finos/exodus/wiki/Useful-scripts "Useful Scripts")
+
