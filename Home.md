@@ -9,7 +9,7 @@ Welcome to the Exodus wiki!
 
 
 ## Mapping Reports
-You don't need to use Exodus to run a migration you can "just" use it as a convenient repository to document your migration efforts.  Use the example script below.
+You don't need to use Exodus to run a migration you can "just" use it as a convenient repository to document your migration efforts.  Use the example script below to produce a mapping report.  If you take the mapping report regularly you can refer back to it in case you need to see some older code for example.  Note that all of the historical metadata is stored in the Audit tables, so that can be a convenient way to recover "old code" that probably shouldn't have been deleted of modified, rather than going to a full recovery.
 
 [Mapping Reports](https://github.com/finos/exodus/wiki/Mapping-Report "Mapping Reports")
 
