@@ -1,6 +1,25 @@
 ## Using a migration Group in the event of an exception
 
-A common requirement might be to recover the target to the original state that existed BEFORE the migration had begun.  You can achieve this by defining an external context ( i_external_context_controller  param ), and combining that with the i_exception_group param.  Then you should define an early +Process step to do something like the following (I have used an external controller called BACKUP_EXISTING_TARGET_DATA) - I then go on to set up another context called MIG_BACKUP_COMPLETED.
+A common requirement might be to recover the target to the original state that existed BEFORE the migration had begun.  You can achieve this by defining an external context ( i_external_context_controller  param ), and combining that with the i_exception_group param.  
+
+~~~~
+BEGIN
+   migration_run_framework.launch(i_batch                        => 1
+                                 ,i_migration_group              => 'DEMO'
+                                 ,i_exception_group              => 'DO_THIS_ON_FAILURE'
+                                 ,i_context                      => 'DEMO'
+                                 ,i_start_at_step                => 1
+                                 ,i_concurrency                  => 8
+                                 ,i_max_rows_per_thread          => 500
+                                 ,i_suppress_emails_bool         => TRUE
+                                 ,i_halt_on_error_bool           => TRUE
+                                 ,i_master_monitors_monitor_bool => TRUE
+                                 ,i_external_context_controller  => 'TRUNC_TARGET=TRUE;JOB=SALESMAN');
+END;
+~~~~
+
+
+Then you should define an early +Process step to do something like the following (I have used an external controller called BACKUP_EXISTING_TARGET_DATA) - I then go on to set up another context called MIG_BACKUP_COMPLETED.
 
 The MIG_BACKUP_COMPLETED context will be useful to know if the backup had originally succeeded.
 
@@ -71,7 +90,7 @@ COMMIT
 
 Step 4:
 
-In the NEW EXCEPTION GROUP (that was created in Step 3)
+In the NEW EXCEPTION GROUP (that was created in Step 3)  - in this case its a Migration Group of 'DO_THIS_ON_FAILURE' (see the launch of the migration at the top of this page)
 
 Create a RESTORE TARGETS (+Process Step) similar to the following:
 
