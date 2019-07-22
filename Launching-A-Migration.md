@@ -5,9 +5,10 @@ Normally migrations run asynchronously, in other words the launch immediately re
 
 **NOTE : You do not need the GUI to run the migration.**  You can develop the metadata using the GUI and then transport the metadata to your target run platform which might be on a managed db (for example AWS).
 
-Sometimes you might want the control to ONLY return once the migration has completed (or crashed).  
+Sometimes you might want the control to ONLY return once the migration has completed (or crashed), in other cases you might want to launch the migration and then continue (Asynchronous Operation).  
 
-For example to run asynchronously:-
+
+To run **Asynchronously**:-
 ~~~~
 BEGIN
    migration_run_framework.launch(i_batch                        => 1
@@ -23,8 +24,9 @@ BEGIN
 END;
 ~~~~
 
-If you want to run a migration and also WAIT for it to complete then you will need to do something like the following:
+If you want to run a migration and also WAIT for it to complete then you will need to do something like the following.
 
+To run **Synchronously**:-
 ~~~~
 BEGIN
    migration_run_framework.launch(i_batch                        => 1
