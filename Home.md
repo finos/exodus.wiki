@@ -7,6 +7,11 @@ Welcome to the Exodus wiki!
 
 [Killing a Migration](https://github.com/finos/exodus/wiki/Killing-a-Migration "Kill Example")
 
+## ON ETL Drivers
+On ETL Drivers allow you to break up your migration into smaller transactions, they provide a simple way to scale your migration so that it can fully utilise your compute resource.  This is especially useful for running migrations on a "big box", a large database solely for speed of migration, before down-scaling to more modest day to day operations.  Managed hosting services such as Amazon AWS and ORACLE cloud provide managed databases that can be easily scaled in this manner.
+On ETL Drivers also open up extra fields (:UTILITY_FIELDs) that can be used to pass information into your migration.
+
+[On ETL Driver](https://github.com/finos/exodus/wiki/Building-an-ON_ETL_DRIVER "ON ETL Driver")
 
 ## Mapping Reports
 You don't need to use Exodus to run a migration you can "just" use it as a convenient repository to document your migration efforts.  Use the example script below to produce a mapping report.  If you take the mapping report regularly you can refer back to it in case you need to see some older code for example.  Note that all of the historical metadata is stored in the Audit tables, so that can be a convenient way to recover "old code" that probably shouldn't have been deleted of modified, rather than going to a full recovery.
