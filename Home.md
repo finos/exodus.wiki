@@ -2,6 +2,8 @@
 
 Welcome to the Exodus wiki!
 
+**Check out our youTube Channel for HOWTO's and More here** [Exodus : YouTube Channel](https://www.youtube.com/channel/UCwmYTaG8deW-nYnl7v3rx9A "YouTube Channel") 
+
 ## Starting & Stopping
 [Launching a Migration](https://github.com/finos/exodus/wiki/Launching-A-Migration "Launch Example")
 
@@ -38,4 +40,3 @@ You can inspect what the JSON builder is doing "under the covers", in other word
 You should backup your Exodus metadata regularly, and store the resultant dmp file in a version control system.
 
 [Useful Scripts](https://github.com/finos/exodus/wiki/Useful-scripts "Useful Scripts")
-
