@@ -31,3 +31,4 @@ The database should be careful not to become a data manipulator, for example thr
 
 When returning data to the application layer its best if the response is as vanilla as it can be.  In other words, respond with what is stored in the database.  It should be decided very early on in the application design phase that the application layer is the only layer permitted to modify the data.  There are important caveats to this rule.  Large (typically at down time) data fixes or data migrations are best handled in a pure data manipulation language closest to the data.  In other words, SQL and PL/SQL.  Up-time data fixes are possible, but cache invalidation and refresh approaches need to be considered.
 
+![alt text](https://github.com/finos/exodus/blob/master/exodus_logo_small.jpg "Exodus")
