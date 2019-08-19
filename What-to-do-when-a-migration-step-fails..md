@@ -11,6 +11,25 @@ Some +Process steps can be very complicated, they may even launch their own jobs
 **Bottom line**, you need to understand the transaction boundaries and progress accordingly.
 HOWEVER, generally +Process steps are self-contained and either commit or rollback at their end.  In those circumstances, if that step fails, you know that you can probably simply restart from the failed STEP once you have dealt with any impediment.
 
+For example to restart from a specific step : -
+~~~
+BEGIN
+   migration_run_framework.launch(i_batch                        => 232
+                                 ,i_migration_group              => 'MIG_GROUP_ABC'
+                                 ,i_context                      => 'PROD'
+                                 ,i_start_at_step                => 10
+                                 ,i_concurrency                  => 8
+                                 ,i_max_rows_per_thread          => 500
+                                 ,i_suppress_emails_bool         => TRUE
+                                 ,i_halt_on_error_bool           => TRUE
+                                 ,i_master_monitors_monitor_bool => TRUE
+                                 ,i_external_context_controller  => '');
+END;
+~~~
+
+Note that you may also run any step you like BEFORE the migration starts at step 10 (in the above example you might want to set up some global contexts and run some other rerunnable steps) ; use the `i_always_run_steps_comma_sep` parameter. For example `,i_always_run_steps_comma_sep => '1,3,5'`
+
+
 ### +Migration Step
 
 If the failed step is a +Migration type Step you need to see if it was using an ON_ETL_DRIVER.
@@ -30,7 +49,7 @@ In the example below I can see that:-
 We can see that the reason for the migration failure occurred inside the creation of the JSON.  The very next error line is from the thread that failed and it does contain the name of the JSON that had the issue:  `(Stage 15) xyz JSON doc :` You can examine the extended log info to determine what exactly caused the migration to fail.
 I can also see that some threads completed successfully.
 
-I can see that this stage of the migration group was step 15 : Migrate Table XYZ  (I just happen to know that Migrate Table XYZ is step 15) – you can use the Order numbers in the EXODUS tool to know the Step Number. (they are synonymous).
+I can see that this stage of the migration group was step 15 : Migrate Table XYZ  (I just happen to know that Migrate Table XYZ is step 15 for example) – you can use the **Order numbers** in the EXODUS tool to know the Step Number. (they are **synonymous**).
 In this example we need to run threads 0,1,3,6 and 7 MANUALLY and the restart the migration from thread 8.
 
 **NOTE ONLY CONTINUE IF YOU HAVE SOLVED THE ISSUE THAT HAS CAUSED THE MIGRATION TO FAIL.**
@@ -67,7 +86,7 @@ END;
 
 2)	Run the code shown above in a PL/SQL develop(or whatever IDE you use).
 
-3)	Notice the migration step procedures highlighted in Purple
+3)	Run the threads that did not complete normally.
 Run the failed threads 0,1,3,6 and 7 MANUALLY
 EG. 
 ~~~
@@ -108,7 +127,7 @@ END;
 6)	Once your migration is FULLY complete you should clean up any mig_ procs that are lying around; For general housekeeping.
 
 
-I like to show the log by:-
+I like to show the log by :-
 
 `select * from on_etl_log where log_id order by 1 desc`
 
