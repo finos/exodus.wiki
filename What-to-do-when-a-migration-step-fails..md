@@ -107,7 +107,7 @@ BEGIN
 END;
 ~~~
 
-5)	Relaunch the migration from the next thread on the stage that failed (stage 5) that would have run.  In our example that would be thread 8.
+5)	Relaunch the migration from the next thread on the step that failed (Step 15) that would have run.  In our example that would be thread 8.
 ~~~
 BEGIN
    migration_run_framework.launch(i_batch                        => 232
