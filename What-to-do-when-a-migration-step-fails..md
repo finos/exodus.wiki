@@ -49,7 +49,7 @@ In the example below I can see that:-
 We can see that the reason for the migration failure occurred inside the creation of the JSON.  The very next error line is from the thread that failed and it does contain the name of the JSON that had the issue:  `(Stage 15) xyz JSON doc :` You can examine the extended log info to determine what exactly caused the migration to fail.
 I can also see that some threads completed successfully.
 
-I can see that this stage of the migration group was step 15 : Migrate Table XYZ  (I just happen to know that Migrate Table XYZ is step 15 for example) – you can use the **Order numbers** in the EXODUS tool to know the Step Number. (they are **synonymous**).
+I can see that this migration group was at step 15 : Migrate Table XYZ  (In this case I just happen to know that Migrate Table XYZ is step 15) – You can use the **Order numbers** in the EXODUS tool to find out the Step Number. ("Order" and "Step" are **synonymous**).
 In this example we need to run threads 0,1,3,6 and 7 MANUALLY and the restart the migration from thread 8.
 
 **NOTE ONLY CONTINUE IF YOU HAVE SOLVED THE ISSUE THAT HAS CAUSED THE MIGRATION TO FAIL.**
