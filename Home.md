@@ -25,6 +25,11 @@ If your migration fails when you're not around to deal with it, you can configur
 
 [Managed Exceptions](https://github.com/finos/exodus/wiki/Managed-Exceptions "Managed Exceptions")
 
+## Restarting From Errors
+If your migration fails mid-run you probably don't want to restart from the very beginning.
+
+[Restart after failure](https://github.com/finos/exodus/wiki/What-to-do-when-a-migration-step-fails. "Restarting")
+
 
 ## Launching Scheduler Jobs
 Because you are using PL/SQL you can defined and build scheduler jobs, however if you are launching jobs from within a +Process step in Exodus then you should register your jobs with the Exodus framework.  That way Exodus "knows" your jobs were launched and can kill them if an exception occurs or a user initiates a kill.
