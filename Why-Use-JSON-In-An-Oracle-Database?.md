@@ -21,12 +21,14 @@ If this flexibility is overused, then one may end up with lots for code to handl
 ### Keys
 Key values should be well understood at least before starting the initial document design.  Keys of all kinds should be exposed as first class columns (avoid using virtual columns – in other words a table that just contains a payload JSON with all other columns as virtual columns that “extract” values should be avoided), this allows the database to correctly use referential integrity and makes it easier for visual scanning of the data.  Moreover, virtual columns (notably as keys) present difficulties for replication technologies such as Golden Gate.
 
+### Avoid Anti Patterns
 Since documents are essentially miniature schemas, data design must be carefully considered against application design (for example it might be “convenient” for the application to create an array of name-value pairs such as 
 ~~~
 [{“attrName”: “some attribute name”, “attrValue”: ”some value”}….]
 ~~~
 But this would be a data-design anti-pattern.  The developer would, in a sense, be using the JSON to handle some other loosely defined data, in other words meta-metadata.  The beauty of JSON is that one can simply add another attribute (it doesn’t need to be an array of name value pairs, because JSON already _is already_ a name value pair store).
 
+### One Source Of Change
 The database should be careful not to become a data manipulator, for example through stored procedures.  This is especially true if the application has any form of caching, although there are caveats to this generalisation.
 
 When returning data to the application layer its best if the response is as vanilla as it can be.  In other words, respond with what is stored in the database.  It should be decided very early on in the application design phase that the application layer is the only layer permitted to modify the data.  There are important caveats to this rule.  Large (typically at down time) data fixes or data migrations are best handled in a pure data manipulation language closest to the data.  In other words, SQL and PL/SQL.  Up-time data fixes are possible, but cache invalidation and refresh approaches need to be considered.
