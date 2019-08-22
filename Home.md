@@ -4,6 +4,8 @@ Welcome to the Exodus wiki!
 
 **Check out our youTube Channel for HOWTO's and More here** [Exodus : YouTube Channel](https://www.youtube.com/channel/UCwmYTaG8deW-nYnl7v3rx9A "YouTube Channel") 
 
+Exodus is a mapping, documenting, and migration tool that has been especially designed with Oracle PL/SQL developers in mind, with particular focus on transporting legacy tabular data into a JSON centric storage paradigm. If you are comfortable with Oracle PL/SQL then all your mapping and migration code can be constructed here without the need for non-Oracle external tools. There is no magic “black box” behavior. All of the auto-generated code (also in PL/SQL) is made available and viewable from within the tool, and because it’s in a language that seasoned Oracle developers are expert in, there will be no unexpected surprises with the technical approach.
+
 ## Starting & Stopping
 [Launching a Migration](https://github.com/finos/exodus/wiki/Launching-A-Migration "Launch Example")
 
