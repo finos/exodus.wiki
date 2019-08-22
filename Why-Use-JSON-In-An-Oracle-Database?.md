@@ -5,7 +5,7 @@ This is an extremely useful property.  In conventional tabular databases adding 
 * Flexibility in what is stored in the database without the need for Data Dictionary changes (generally there should be no need for data dictionary changes when simply adding or removing attributes.  Although there are caveats, for example if the attribute being added or removed is a foreign key, or for some other reason needs to be exposed as a first-class column).
 
 * Its portable, JSON documents can be easily parsed and managed by the application layer. 
-Furthermore, because Oracle can handle transaction concurrency and read consistency very well, developers and designers are not obliged to make huge, unwieldy JSON documents as they might with other JSON database technologies.  Handling more than one table is NOT problematic in Oracle, especially regarding consistent transactions.  In fact, smaller more manageable JSON is preferable.
+Furthermore, because Oracle can handle transaction concurrency and read consistency very well, developers and designers are not obliged to make huge, unwieldy JSON documents as they might with other JSON database technologies.  Handling more than one table is NOT problematic in Oracle, especially regarding read consistency and transaction management.  In fact, smaller more manageable JSON is preferable.
 
 * Oracle has been expanding on its JSON handling capabilities with every release since 12.1.0.2.  https://oracle-base.com/articles/12c/json-support-in-oracle-database-12cr2
 
