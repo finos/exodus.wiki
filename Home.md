@@ -50,3 +50,8 @@ You can inspect what the JSON builder is doing "under the covers", in other word
 You should backup your Exodus metadata regularly, and store the resultant dmp file in a version control system.
 
 [Useful Scripts](https://github.com/finos/exodus/wiki/Useful-scripts "Useful Scripts")
+
+## Useful queries
+Predict the expected run time of OED based queries.
+
+[Useful Queries](https://github.com/finos/exodus/wiki/Useful-queries "Useful Queries")
