@@ -14,7 +14,9 @@ BEGIN
                                  ,i_suppress_emails_bool         => TRUE
                                  ,i_halt_on_error_bool           => TRUE
                                  ,i_master_monitors_monitor_bool => TRUE
-                                 ,i_external_context_controller  => 'TRUNC_TARGET=TRUE;JOB=SALESMAN');
+                                 ,i_external_context_controller  => 'TRUNC_TARGET=TRUE;'||
+                                                                    'JOB=SALESMAN;'||
+                                                                    'BACKUP_EXISTING_TARGET_DATA=TRUE');
 END;
 ~~~~
 
