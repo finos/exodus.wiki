@@ -92,5 +92,5 @@ SELECT ct.log_activity_group
  WHERE (SELECT COUNT(*)
           FROM v$globalcontext a
          WHERE a.attribute LIKE 'MIG/_%' ESCAPE '/'
-           AND a.value = 'STARTED') > 0
+           AND a.value LIKE 'START%') > 0
 ~~~~
