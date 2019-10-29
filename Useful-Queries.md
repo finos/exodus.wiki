@@ -94,3 +94,10 @@ SELECT ct.log_activity_group
          WHERE a.attribute LIKE 'MIG/_%' ESCAPE '/'
            AND a.value LIKE 'START%') > 0
 ~~~~
+
+You'll get a really nice output for example...
+
+~~~~
+THREADS_IN_TASK  REMAINING_THREADS  CONCURRENT_CAPACITY  AVERAGE_THREAD_TIME_IN_SECS  MINS_TILL_COMPLETION
+           1392                 81                    8                            5                  0.93
+~~~~
