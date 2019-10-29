@@ -14,3 +14,4 @@ Look out especially for : execute dynamic select in the MONITORED_ASPECT : you w
 
 There are lots of other interesting bits of information in this result that will help you tune your migration.
 
+See : https://github.com/finos/exodus/wiki/Useful-Queries#predict-the-step-run-time
