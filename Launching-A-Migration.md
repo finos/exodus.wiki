@@ -1,7 +1,7 @@
 ## Launching a Migration
 **ONLY ONE MIGRATION CAN RUN AT A TIME**.  The system will prevent you from running more than one simultaneously.  This is to do with how the migration framework shares state across multiple threads.
 
-Normally migrations run asynchronously, in other words the launch immediately returns control to the user.  You can track the progress of your migration using the log SQL (shown later).
+Normally migrations run asynchronously, in other words they launch immediately returns control to the user.  You can track the progress of your migration using the log SQL (shown later).
 
 **NOTE : You do not need the GUI to run the migration.**  You can develop the metadata using the GUI and then transport the metadata to your target run platform which might be on a managed db (for example AWS).
 
