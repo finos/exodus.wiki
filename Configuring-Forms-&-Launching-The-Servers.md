@@ -2,8 +2,7 @@
 Setting up Forms Executables & Starting Your Webservers
 =======================================================
 
-Using the Exodus Mapping Tool Forms as an example.
-(I assumed you have installed the database components for Exodus see installation videos and instructions in) : https://github.com/finos/exodus
+You must first follow the instruction for installing the database components for Exodus see installation videos and instructions in) : https://github.com/finos/exodus
 
 You will need to install git for windows:
 Starting at C:\ (root)
