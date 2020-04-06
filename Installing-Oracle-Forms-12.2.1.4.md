@@ -1,3 +1,5 @@
+## **NEW :** [Installing Exodus Forms](https://youtu.be/-gxjA74t57Y "Installing Exodus Forms") 
+
 # Configure The Servers
 (Refer to the video on the youTube Channel for installing Oracle Forms 12.2.1.4)
 
