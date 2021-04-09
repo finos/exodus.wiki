@@ -24,6 +24,18 @@ BEGIN
 END;
 ~~~~
 
+***NOTICE THE i_external_context_controller VALUES !***
+You can pass parameters INTO your migration and access them to set up JSON attributes, or as values for Query Predicates.
+To access the above parameters passed in like this use:
+~~~~
+pkg_pre_etl_tools.fn_get_context_value(i_attr => 'JOB')
+or
+pkg_pre_etl_tools.fn_get_context_value(i_attr => 'TRUNC_TARGET')
+~~~~
+Values are returned as VARCHAR2.  There is an optional parameter to **fn_get_context_value** that can be used to throw an error if the context value is not found.
+
+There is video example of this [Using contexts in a migration,](https://youtu.be/G_q1Kqqx6LQ?t=194).
+
 If you want to run a migration and also WAIT for it to complete then you will need to do something like the following.
 
 To run **Synchronously**:-
