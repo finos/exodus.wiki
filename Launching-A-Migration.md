@@ -54,9 +54,17 @@ BEGIN
    --
    WHILE nvl(pkg_pre_etl_tools.fn_get_context_value(i_attr => 'MGCTX_MIGRATION_RUNNING')
             ,'FALSE') = 'TRUE'
+     AND nvl(pkg_pre_etl_tools.fn_get_context_value(i_attr => 'MGCTX_EXIT_STATE')
+            ,'NOT_FAILED') != 'FAILED'
    LOOP
-         dbms_lock.sleep(seconds => 5);
+      dbms_lock.sleep(seconds => 5);
    END LOOP;
+   --
+   IF pkg_pre_etl_tools.fn_get_context_value(i_attr => migration_run_framework.fn_ctx_exit_state) !=
+      'SUCCESS'
+   THEN
+      raise_application_error(-20000, 'Failure detected.');
+   END IF;
 END;
 ~~~~
 
